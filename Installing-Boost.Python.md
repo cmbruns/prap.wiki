@@ -1,3 +1,5 @@
+It is important to ensure that you build Boost.Python using the same version of python you will be using for wrapping. Otherwise irritating link errors can happen.
+
 On Windows:
 
  1. Install boost sources under, say, C:/Boost/<boost_version>
