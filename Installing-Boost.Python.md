@@ -13,6 +13,13 @@ On Windows:
     ```
  1.  `.\bootstrap --with-libraries=python`
  1. Edit user-config.jam, adding a line like 
-    - `using python : 3.6 : C:/Users/brunsc/AppData/Local/Programs/Python/Python36-32/python ;`
+    ```
+    using python
+        : 3.6                                                                           # Version
+        : C:\\Users\\brunsc\\AppData\\Local\\Programs\\Python\\Python36-32\\python.exe  # Python Path
+        : C:\\Users\\brunsc\\AppData\\Local\\Programs\\Python\\Python36-32\\include     # include Path
+        : C:\\Users\\brunsc\\AppData\\Local\\Programs\\Python\\Python36-32\\libs        # lib path(s)
+        ;
+    ```
  1. `.\b2 --user-config=user-config.jam --with-python link=shared --clean`
- 1. `.\b2 --user-config=user-config.jam --with-python link=shared`
+ 1. `.\b2 --user-config=user-config.jam --with-python link=shared install`
