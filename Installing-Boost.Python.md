@@ -12,7 +12,7 @@ On Windows:
     >>> quit()
     ```
  1.  `.\bootstrap --with-libraries=python`
- 1. Edit user-config.jam, adding a line like 
+ 1. Edit user-config.jam, adding lines like 
     ```
     using python
         : 3.6                                                                           # Version
@@ -23,3 +23,4 @@ On Windows:
     ```
  1. `.\b2 --user-config=user-config.jam --with-python link=shared --clean`
  1. `.\b2 --user-config=user-config.jam --with-python link=shared install`
+ 1. Use dependency walker to verify that the resulting library (say boost_python3-vc140-mt-1_63.dll) links to the correct version of python.
