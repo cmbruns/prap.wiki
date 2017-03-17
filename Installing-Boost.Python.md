@@ -4,7 +4,15 @@ On Windows:
 
  1. Install boost sources under, say, C:/Boost/<boost_version>
  1. Open Visual Studio 2015 developer console, and `cd` to that boost source folder
+ 1. Make sure that the version of python you wish to use is the active one:
+    ```
+    python -i
+    Python 3.6.0 (v3.6.0:41df79263a11, Dec 23 2016, 07:18:10) [MSC v.1900 32 bit (Intel)] on win32
+    Type "help", "copyright", "credits" or "license" for more information.
+    >>> quit()
+    ```
  1.  `.\bootstrap --with-libraries=python`
- 1. Edit project-config.jam, adding a line like 
+ 1. Edit user-config.jam, adding a line like 
     - `using python : 3.6 : C:/Users/brunsc/AppData/Local/Programs/Python/Python36-32/python ;`
- 2.  `.\b2 install link=shared`
+ 1. `.\b2 --user-config=user-config.jam --with-python link=shared --clean`
+ 1. `.\b2 --user-config=user-config.jam --with-python link=shared`
